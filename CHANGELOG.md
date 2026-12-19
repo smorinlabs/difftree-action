@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.7.3](https://github.com/smorinlabs/difftree-action/compare/v0.7.2...v0.7.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** fail closed on ruby yaml parse error ([7028990](https://github.com/smorinlabs/difftree-action/commit/702899027e6c7cfde9ca13199e2794900b283295))
+* **ci:** support python yq raw output in lint ([0ad6460](https://github.com/smorinlabs/difftree-action/commit/0ad646077d0cdc23eb16ca862aa6fe09d1667083))
+
+
+### Documentation
+
+* differentiate the two relocated wave-log bullets ([5a2e797](https://github.com/smorinlabs/difftree-action/commit/5a2e797393823e47978350e3a47a05f4cdd111e1))
+* neutralize fleet-specific wording in CHANGELOG entries ([a226297](https://github.com/smorinlabs/difftree-action/commit/a2262975716e72ef78ea59de979354ded8d5e2f4))
+* neutralize fleet-specific wording in CHANGELOG entries ([dbacc16](https://github.com/smorinlabs/difftree-action/commit/dbacc1628aef332c8d6d2c01789641d37260c4bb))
+* **projects:** close P05 — v0.7.x released ([6107bc5](https://github.com/smorinlabs/difftree-action/commit/6107bc5f716aa31dce57217e37c95f7aa6969e74))
+* **projects:** close P05 — v0.7.x released, canary verified, v0 gate confirmed ([b383bdf](https://github.com/smorinlabs/difftree-action/commit/b383bdffe9d08cea6664ef686464d757dd1d429f))
+
+
+### CI/CD
+
+* add just ci-local and sync CI workflows ([53471b9](https://github.com/smorinlabs/difftree-action/commit/53471b957060965409b1673b1793590ce9c29d2a))
+* add just ci-local and sync CI workflows ([7fd644a](https://github.com/smorinlabs/difftree-action/commit/7fd644a949338d327b4ba5f60fb56893e86b2615))
+
 ## [0.7.2](https://github.com/smorinlabs/difftree-action/compare/v0.7.1...v0.7.2) (2026-09-01)
 
 
