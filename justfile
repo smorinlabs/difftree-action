@@ -28,13 +28,18 @@ lint-action-bash:
     trap 'rm -rf "$tmp_dir"' EXIT
     rc=0
     if command -v yq >/dev/null 2>&1; then
-        count="$(yq '.runs.steps | length' action.yml)"
+        if yq -r '.runs.steps | length' action.yml >/dev/null 2>&1; then
+            yq_cmd=(yq -r)
+        else
+            yq_cmd=(yq)
+        fi
+        count="$("${yq_cmd[@]}" '.runs.steps | length' action.yml)"
         for i in $(seq 0 $((count - 1))); do
-            shell="$(yq ".runs.steps[$i].shell // \"\"" action.yml)"
+            shell="$("${yq_cmd[@]}" ".runs.steps[$i].shell // \"\"" action.yml)"
             [ "$shell" = "bash" ] || continue
-            name="$(yq ".runs.steps[$i].name // \"\"" action.yml)"
+            name="$("${yq_cmd[@]}" ".runs.steps[$i].name // \"\"" action.yml)"
             step_file="${tmp_dir}/step-${i}.sh"
-            { echo '#!/usr/bin/env bash'; yq ".runs.steps[$i].run" action.yml; } \
+            { echo '#!/usr/bin/env bash'; "${yq_cmd[@]}" ".runs.steps[$i].run" action.yml; } \
                 | sed 's/[$][{][{][^}]*[}][}]/EXPR/g' >"$step_file"
             if ! shellcheck -S warning "$step_file"; then
                 echo "## shellcheck findings in step: $name"
