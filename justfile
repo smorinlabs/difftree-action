@@ -43,6 +43,8 @@ lint-action-bash:
         done
     elif command -v ruby >/dev/null 2>&1; then
         # Fallback to Ruby's stdlib YAML parser when yq is not installed locally.
+        steps_file="${tmp_dir}/steps.txt"
+        ruby -ryaml -e 'd = YAML.load_file("action.yml"); d["runs"]["steps"].each_with_index { |s, i| puts i if s["shell"] == "bash" }' >"$steps_file"
         while IFS= read -r i; do
             name="$(ruby -ryaml -e 'd = YAML.load_file("action.yml"); puts(d["runs"]["steps"][ARGV[0].to_i]["name"] || "")' "$i")"
             step_file="${tmp_dir}/step-${i}.sh"
@@ -54,7 +56,7 @@ lint-action-bash:
                 echo "## shellcheck findings in step: $name"
                 rc=1
             fi
-        done < <(ruby -ryaml -e 'd = YAML.load_file("action.yml"); d["runs"]["steps"].each_with_index { |s, i| puts i if s["shell"] == "bash" }')
+        done <"$steps_file"
     else
         echo "Missing prerequisite: yq (brew install yq) or ruby" >&2
         exit 1
